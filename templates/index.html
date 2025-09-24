@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro e Inicio de sesión</title>
+    <style>
+        body {
+            background-color: {{ color if color else 'white' }};
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    {% if vista == "login" %}
+        <h2>Iniciar sesión</h2>
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+        <form method="POST" action="{{ url_for('login') }}">
+            Usuario: <input type="text" name="usuario" required><br><br>
+            Contraseña: <input type="password" name="password" required><br><br>
+            <input type="submit" value="Ingresar">
+        </form>
+        <p><a href="{{ url_for('registro') }}">Registrarse</a></p>
+
+    {% elif vista == "registro" %}
+        <h2>Registro de usuario</h2>
+        <form method="POST" action="{{ url_for('registro') }}">
+            Usuario: <input type="text" name="usuario" required><br><br>
+            Contraseña: <input type="password" name="password" required><br><br>
+            Color favorito: <input type="color" name="color" required><br><br>
+            <input type="submit" value="Registrar">
+        </form>
+        <p><a href="{{ url_for('login') }}">Ya tengo cuenta</a></p>
+
+    {% elif vista == "inicio" %}
+        <h1>Bienvenido, {{ usuario }}</h1>
+        <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+    {% endif %}
+</body>
+</html>
